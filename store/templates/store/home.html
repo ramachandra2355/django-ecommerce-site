@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Surya Electronics</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #333;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        nav {
+            text-align: right;
+            background-color: #444;
+            padding: 0.5rem;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 1rem;
+            text-decoration: none;
+        }
+
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .product {
+            background: white;
+            margin: 1rem;
+            padding: 1rem;
+            width: 200px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .product img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .product h3 {
+            margin: 0.5rem 0;
+        }
+
+        .product form button {
+            background-color: #28a745;
+            color: white;
+            padding: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .product form button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Surya Electronics</h1>
+    </header>
+<!-- Navbar section -->
+    <nav>
+        {% if user.is_authenticated %}
+            <span style="font-size: 18px; color: #f3f5f7; font-weight: bold;">
+                Hello, {{ user.username }}
+            </span>
+            <a href="{% url 'logout' %}">Logout</a> |
+            <a href="{% url 'cart' %}">Cart</a>
+       {% else %}
+            <a href="{% url 'login' %}">Login</a> |
+            <a href="{% url 'register' %}">Register</a> |
+            <a href="{% url 'cart' %}">Cart</a>
+        {% endif %}
+    </nav>
+
+    <div class="products">
+        {% for key, item in products.items %}
+        <div class="product">
+            <img src="{% static item.image %}" alt="{{ item.name }}">
+            <h3>{{ item.name }}</h3>
+            <p>₹{{ item.price }}</p>
+            <form method="post" action="{% url 'add_to_cart' key %}">
+                {% csrf_token %}
+                <button type="submit">Add to Cart</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

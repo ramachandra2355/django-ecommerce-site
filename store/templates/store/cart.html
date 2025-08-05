@@ -1,0 +1,114 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart - Surya Electronics</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #333;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .cart-container {
+            padding: 20px;
+        }
+
+        .cart-item {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-item img {
+            width: 100px;
+            margin-right: 20px;
+        }
+
+        .item-details {
+            flex-grow: 1;
+        }
+
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+
+        .quantity-buttons {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .quantity-buttons a {
+            padding: 5px 10px;
+            text-decoration: none;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .decrement {
+            background-color: #f44336;
+        }
+
+        .increment {
+            background-color: #4CAF50;
+        }
+
+        .quantity-value {
+            margin: 0 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Your Cart - Surya Electronics</h1>
+    </header>
+
+    <div class="cart-container">
+        {% if cart_items %}
+            {% for item in cart_items %}
+                <div class="cart-item">
+                    <img src="{% static item.image %}" alt="{{ item.name }}" width="100">
+
+                    <div class="item-details">
+                        <h2>{{ item.id|title }}</h2>
+                        <p>Price: ₹{{ item.price }}</p>
+
+                        <div class="quantity-buttons">
+                            <a href="{% url 'update_quantity' item.id 'decrement' %}" class="decrement">−</a>
+
+                            <span class="quantity-value">{{ item.quantity }}</span>
+                            <a href="{% url 'update_quantity' item.id 'increment' %}" class="increment">+</a>
+
+                        </div>
+
+                        <p>Subtotal: ₹{{ item.total }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+            <div class="total">
+            Total Bill: ₹{{ total_price }}
+            <a href="{% url 'checkout' %}" class="pay-now-button">Pay Now</a>
+
+            </div>
+        {% else %}
+            <p>Your cart is empty.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
